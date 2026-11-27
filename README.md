@@ -4,7 +4,9 @@ Fathom is a trading agent for HSKSwap pools on HSK Chain. It measures how much a
 
 Built for the HSK Chain Horizon Hackathon (track: AI Agent Trading). Everything in this repository runs on a local Hardhat fork of HSK Chain mainnet (local chainId 31337). Nothing here sends a transaction to HSK Chain (chainId 177).
 
-**Screenshot:** {FATHOM_SCREENSHOT}
+![Fathom screen (public demo, ?mock=1)](docs/screenshot.png)
+
+![Fathom architecture](docs/architecture.svg)
 
 ## What is new
 
@@ -79,8 +81,8 @@ Last full run: 2026-11-27, 30 passing.
 | --- | --- |
 | DepthGuard on HSK Chain mainnet (chainId 177) | Planned: {FATHOM_MAINNET_ADDRESS} |
 | Owner-approved microtrade on mainnet | Planned: {FATHOM_MAINNET_TX} |
-| Demo video | {FATHOM_VIDEO_URL} |
-| Public demo | Planned: {PUBLIC_DEMO_URL} |
+| Demo video | https://youtu.be/oNDNtNuyLA8 |
+| Public demo | https://driedsandwich.github.io/fathom-hsk/?mock=1 (runs in the browser, no backend, no real funds) |
 
 Limits of the current evidence:
 

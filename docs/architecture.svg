@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1360" viewBox="0 0 1600 1360" role="img" aria-labelledby="title desc">
+  <title id="title">Fathom architecture: depth-aware execution on a local mainnet fork</title>
+  <desc id="desc">The local user interface connects through HTTP and server-sent events to a deterministic execution agent. The agent takes a supplied trading signal, queries HSKSwap pool depth through QuoterV2, selects an execution size, and re-quotes before each later slice. DepthGuard restricts execution and emits an event containing the keccak256 hash of the decision JSON. The owner and agent have distinct roles. Current execution is shown on a local mainnet fork without real funds. Mainnet deployment and an owner-wallet-approved microtrade are separate planned steps; the local run endpoint only accepts fork chain ID 31337.</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1 L 11 6 L 1 11 Z" fill="#2563EB"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1 L 11 6 L 1 11 Z" fill="#0F766E"/></marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #132238; }
+      .title { font-size: 44px; font-weight: 700; }
+      .subtitle { font-size: 24px; fill: #52627B; }
+      .heading { font-size: 25px; font-weight: 700; }
+      .body { font-size: 19px; }
+      .small { font-size: 18px; }
+      .code { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 18px; }
+      .muted { fill: #52627B; }
+      .blue { fill: #2563EB; }
+      .teal { fill: #0F766E; }
+      .amber { fill: #B45309; }
+      .label { font-size: 19px; font-weight: 700; letter-spacing: 1px; }
+      .link-blue { fill: none; stroke: #2563EB; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .link-teal { fill: none; stroke: #0F766E; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .card { fill: #F1F6FF; stroke: #B8CFFA; stroke-width: 2; }
+      .card-risk { fill: #EDF9F5; stroke: #86BFB1; stroke-width: 2; }
+      .planned { fill: #FFF8ED; stroke: #B45309; stroke-width: 2; stroke-dasharray: 9 7; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1360" fill="#F5F7FB"/>
+  <text x="56" y="67" class="title">Fathom</text>
+  <text x="56" y="108" class="subtitle">Size the trade to the pool.</text>
+  <rect x="1065" y="37" width="479" height="45" rx="22" fill="#E7F0FF"/>
+  <text x="1304" y="66" text-anchor="middle" class="small blue" font-weight="700">LOCAL MAINNET FORK · NO REAL FUNDS</text>
+  <rect x="1059" y="101" width="19" height="19" rx="4" fill="#2563EB"/>
+  <text x="1089" y="117" class="small muted">Current implementation</text>
+  <rect x="1349" y="101" width="19" height="19" rx="4" fill="#FFF8ED" stroke="#B45309" stroke-dasharray="4 3"/>
+  <text x="1379" y="117" class="small muted">Planned</text>
+
+  <rect x="40" y="150" width="1520" height="970" rx="22" fill="#FFFFFF" stroke="#D8E0EC" stroke-width="2"/>
+  <text x="70" y="183" class="label blue">CURRENT LOCAL WORKFLOW</text>
+
+  <!-- Current relationships. All execution paths in this panel stay on the fork. -->
+  <path d="M 526 305 H 565" class="link-blue" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
+  <path d="M 800 424 V 500" class="link-blue" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
+  <path d="M 1086 278 H 1055 V 448 H 855 V 500" class="link-blue" marker-end="url(#arrow-blue)"/>
+  <path d="M 730 506 V 475 H 297 V 500" class="link-blue" marker-end="url(#arrow-blue)"/>
+  <path d="M 526 619 H 565" class="link-blue" marker-end="url(#arrow-blue)"/>
+  <path d="M 297 724 V 810" class="link-blue" marker-start="url(#arrow-blue)" marker-end="url(#arrow-blue)"/>
+  <path d="M 1029 610 H 1080" class="link-teal" marker-end="url(#arrow-teal)"/>
+  <path d="M 800 724 V 810" class="link-blue" marker-end="url(#arrow-blue)"/>
+  <path d="M 1309 774 V 840" class="link-teal" marker-end="url(#arrow-teal)"/>
+  <path d="M 1029 927 H 1080" class="link-blue" marker-end="url(#arrow-blue)"/>
+  <path d="M 1532 610 H 1542 V 1068 H 297 V 1020" class="link-teal" marker-end="url(#arrow-teal)"/>
+  <text x="810" y="466" class="small blue">commands / state</text>
+  <text x="322" y="459" class="small blue">Re-quote before each later slice</text>
+  <text x="317" y="773" class="small blue">pool quotes</text>
+  <text x="820" y="773" class="small blue">decision record</text>
+  <text x="1329" y="817" class="small teal">event</text>
+  <rect x="581" y="1041" width="474" height="36" rx="9" fill="#FFFFFF"/>
+  <text x="818" y="1066" text-anchor="middle" class="body teal">Execute swap · check received balance</text>
+
+  <!-- Interface and API -->
+  <rect x="72" y="200" width="450" height="220" rx="17" class="card"/>
+  <text x="96" y="239" class="heading">User interface</text>
+  <text x="96" y="277" class="body">Depth curve · impact ceiling · executed slice</text>
+  <text x="96" y="309" class="body">Decision panel · execution trace</text>
+  <text x="96" y="341" class="body">Positions &amp; P&amp;L · supported chat</text>
+  <text x="96" y="373" class="body">Staged stop-loss explainer panel</text>
+
+  <rect x="575" y="200" width="450" height="220" rx="17" class="card"/>
+  <text x="599" y="239" class="heading">Local HTTP / SSE API</text>
+  <text x="599" y="272" class="code blue">127.0.0.1</text>
+  <text x="599" y="302" class="code">GET /api/state</text>
+  <text x="599" y="330" class="code">GET /api/events  (SSE)</text>
+  <text x="599" y="358" class="code">POST /api/chat · POST /api/run</text>
+  <text x="599" y="394" class="small blue" font-weight="700">/api/run accepts fork chainId 31337 only</text>
+
+  <rect x="1090" y="200" width="438" height="155" rx="17" class="card"/>
+  <text x="1114" y="239" class="heading">Supplied trading signal</text>
+  <text x="1114" y="277" class="body">Expected edge · requested amount</text>
+  <text x="1114" y="311" class="body">Impact ceiling: settings</text>
+  <text x="1114" y="339" class="small muted">Signal discovery is not shown here.</text>
+
+  <!-- Quotes, execution policy, and guard -->
+  <rect x="72" y="510" width="450" height="210" rx="17" class="card"/>
+  <text x="96" y="550" class="heading">QuoterV2</text>
+  <text x="96" y="590" class="body">Size-dependent expected output</text>
+  <text x="96" y="623" class="body">Quoted price impact in bps</text>
+  <text x="96" y="665" class="small blue">Samples of the requested amount:</text>
+  <text x="96" y="695" class="body">1% · 5% · 25% · 50% · 100%</text>
+
+  <rect x="575" y="510" width="450" height="210" rx="17" fill="#E8F0FF" stroke="#2563EB" stroke-width="2.5"/>
+  <text x="599" y="550" class="heading">Deterministic execution agent</text>
+  <text x="599" y="590" class="body blue" font-weight="700">FULL · REDUCE · SPLIT · SKIP</text>
+  <text x="599" y="628" class="small">Binary search: largest size within ceiling</text>
+  <text x="599" y="660" class="small">Update edge after adverse price movement</text>
+  <text x="599" y="692" class="small muted">Deterministic decisions and chat · no LLM</text>
+
+  <rect x="1090" y="455" width="438" height="315" rx="17" class="card-risk"/>
+  <text x="1114" y="495" class="heading teal">DepthGuard · fork contract</text>
+  <text x="1114" y="535" class="body" font-weight="700">Owner and agent are distinct addresses</text>
+  <text x="1114" y="568" class="small">Owner: deposits, settings, withdrawals</text>
+  <text x="1114" y="598" class="small">Agent: execution only</text>
+  <text x="1114" y="633" class="small">Per-trade + UTC-day limits · pause</text>
+  <text x="1114" y="663" class="code">amountOutMinimum &gt; 0</text>
+  <text x="1114" y="693" class="small">Received-balance check</text>
+  <text x="1114" y="723" class="small">Exact approval amount → reset to zero</text>
+  <text x="1114" y="752" class="small teal">Trades only the vault&#39;s balances</text>
+
+  <!-- Pool state and decision evidence -->
+  <rect x="72" y="820" width="450" height="190" rx="17" class="card"/>
+  <text x="96" y="860" class="heading">HSKSwap fork pools</text>
+  <rect x="96" y="881" width="179" height="38" rx="10" fill="#DFEAFF"/>
+  <rect x="289" y="881" width="207" height="38" rx="10" fill="#DFEAFF"/>
+  <text x="185" y="906" text-anchor="middle" class="small blue">WHSK / USDT</text>
+  <text x="392" y="906" text-anchor="middle" class="small blue">WETH / USDT</text>
+  <text x="96" y="952" class="small">Mainnet snapshot near block 30564383</text>
+  <text x="96" y="984" class="small muted">Local fork · no real funds move</text>
+
+  <rect x="575" y="820" width="450" height="190" rx="17" class="card"/>
+  <text x="599" y="860" class="heading">Decision JSON</text>
+  <text x="599" y="903" class="code blue">keccak256 → decisionHash</text>
+  <text x="599" y="946" class="small">Logged with action, reasons and legs</text>
+  <text x="599" y="978" class="small muted">A hash identifies a decision record.</text>
+
+  <rect x="1090" y="850" width="438" height="160" rx="17" class="card-risk"/>
+  <text x="1114" y="890" class="heading teal">Execution evidence</text>
+  <text x="1114" y="933" class="code">Executed(decisionHash, …)</text>
+  <text x="1114" y="973" class="small">Links execution to its decision fingerprint</text>
+
+  <!-- Deliberately isolated: no current API execution arrow enters this area. -->
+  <rect x="40" y="1150" width="1520" height="174" rx="22" class="planned"/>
+  <text x="70" y="1188" class="label amber">MAINNET · CHAIN ID 177 · PLANNED</text>
+  <rect x="72" y="1206" width="520" height="91" rx="13" fill="#FFFCF6" stroke="#D6AE75" stroke-width="1.5"/>
+  <text x="96" y="1241" class="body amber" font-weight="700">DepthGuard deployment</text>
+  <text x="96" y="1274" class="code">{FATHOM_MAINNET_ADDRESS}</text>
+  <rect x="623" y="1206" width="515" height="91" rx="13" fill="#FFFCF6" stroke="#D6AE75" stroke-width="1.5"/>
+  <text x="647" y="1241" class="body amber" font-weight="700">Owner-wallet approval → microtrade</text>
+  <text x="647" y="1274" class="code">{FATHOM_MAINNET_TX}</text>
+  <text x="1168" y="1235" class="small amber" font-weight="700">Separate from local /api/run</text>
+  <text x="1168" y="1265" class="small">No mainnet execution through</text>
+  <text x="1168" y="1291" class="small">the current local run endpoint.</text>
+</svg>
