@@ -1,0 +1,29 @@
+{
+  "name": "fathom-hsk",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "packageManager": "npm@10.9.2",
+  "scripts": {
+    "compile": "hardhat compile",
+    "typecheck": "tsc --noEmit",
+    "test": "hardhat test",
+    "demo:fork": "hardhat run scripts/demo-fork.ts",
+    "demo:two-pools": "hardhat run scripts/demo-two-pools.ts",
+    "serve": "hardhat run scripts/serve.ts"
+  },
+  "dependencies": {
+    "viem": "2.31.7"
+  },
+  "devDependencies": {
+    "@types/mocha": "10.0.10",
+    "@types/node": "22.15.30",
+    "hardhat": "2.26.3",
+    "solc": "0.8.26",
+    "ts-node": "10.9.2",
+    "typescript": "5.8.3"
+  },
+  "license": "MIT"
+}
