@@ -40,7 +40,7 @@ Requirements:
 nvm use                  # or any Node 22.x
 npm ci
 npm run typecheck
-npm test                 # 30 Hardhat tests on the fork
+npm test                 # 30 Hardhat tests (24 on the fork, 6 without a chain)
 npm run demo:fork        # depth tables and the four decision types
 npm run demo:two-pools   # same signal, two pools; writes out/events.jsonl
 npm run serve            # screen and HTTP API on http://127.0.0.1:8297/
@@ -68,19 +68,19 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory web
 
 ## Tests
 
-`npm test` runs 30 Hardhat tests on the Hardhat network forked from HSK Chain mainnet:
+`npm test` runs 30 Hardhat tests: 24 on the Hardhat network forked from HSK Chain mainnet and 6 for settings and chat without a chain.
 
 - `test/fork.ts` (15), including: deployed code and token decimals, the WETH/USDT depth ladder, mid-price inversion, the four decisions with reproducible hashes, FULL and SPLIT settlement through SwapRouter02 with `Executed` events, per-trade cap, UTC-day reset, pause, permissions, zero or unattainable minimum output, owner withdrawal, staged and partially executable stop-losses.
 - `test/agent.ts` (15), including: settings validation, chat phrases, the two-pool split and edge budget, the hourly trade cap, buy then sell with matching books, skipping below the net edge, the staged stop-loss exit, and the HTTP endpoints on 127.0.0.1.
 
 Last full run: 2026-11-27, 30 passing.
 
-## Not done yet
+## Status
 
 | Item | Status |
 | --- | --- |
-| DepthGuard on HSK Chain mainnet (chainId 177) | Planned: {FATHOM_MAINNET_ADDRESS} |
-| Owner-approved microtrade on mainnet | Planned: {FATHOM_MAINNET_TX} |
+| DepthGuard on HSK Chain mainnet (chainId 177) | Planned (not deployed yet) |
+| Owner-approved microtrade on mainnet | Planned (not executed yet) |
 | Demo video | https://youtu.be/oNDNtNuyLA8 |
 | Public demo | https://driedsandwich.github.io/fathom-hsk/?mock=1 (runs in the browser, no backend, no real funds) |
 
