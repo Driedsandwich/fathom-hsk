@@ -3,7 +3,7 @@
 > **Note for this repository.** These are the original Japanese development notes from the first fork measurements. The test count in the section "金庫と試験結果" (15) predates `test/agent.ts`; the current suite is 30 Hardhat tests (see [README.md](../README.md)). The linked `test_output.txt` is not included in this repository, and commands are meant to be run from the repository root.
 
 
-HSK Chain 本線のブロック **30564383** を Hardhat に写し、10,000 WHSK の売り信号を試した。許容する価格への影響が 100 bps なら全量、10 bps なら一度に売れる量は 5,200 WHSK だった。後者で分割を許すと、5,200 WHSK と 4,800 WHSK の計画になる。探索の刻みは 100 WHSK。
+HSK Chain 本線のブロック **30564383** を Hardhat でフォーク（その時点の本線の状態を手元に再現）し、10,000 WHSK の売り信号を試した。許容する価格への影響が 100 bps なら全量、10 bps なら一度に売れる量は 5,200 WHSK だった。後者で分割を許すと、5,200 WHSK と 4,800 WHSK の計画になる。探索の刻みは 100 WHSK。
 
 ## 再現手順
 
