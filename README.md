@@ -114,6 +114,6 @@ Limits of the current evidence:
 
 ## Credits and license
 
-The QuoterV2 and SwapRouter02 call shapes follow Uniswap's [IQuoterV2](https://github.com/Uniswap/v3-periphery/blob/main/contracts/interfaces/IQuoterV2.sol) and [IV3SwapRouter](https://github.com/Uniswap/swap-router-contracts/blob/main/contracts/interfaces/IV3SwapRouter.sol) interfaces.
+The QuoterV2 and SwapRouter02 call shapes follow Uniswap's [IQuoterV2](https://github.com/Uniswap/v3-periphery/blob/main/contracts/interfaces/IQuoterV2.sol) and [IV3SwapRouter](https://github.com/Uniswap/swap-router-contracts/blob/main/contracts/interfaces/IV3SwapRouter.sol) interfaces, which Uniswap publishes under GPL-2.0-or-later. `contracts/DepthGuard.sol` re-declares only the `ExactInputSingleParams` struct and the `exactInputSingle` function so that it can call the deployed router; no other Uniswap code is included.
 
-MIT License. Copyright (c) 2026 Shintaku Era. See [LICENSE](LICENSE).
+MIT License (Fathom's own code). Copyright (c) 2026 Shintaku Era. See [LICENSE](LICENSE).
