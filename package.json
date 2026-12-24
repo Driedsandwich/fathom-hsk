@@ -15,7 +15,7 @@
     "serve": "hardhat run scripts/serve.ts"
   },
   "dependencies": {
-    "viem": "2.31.7"
+    "viem": "2.58.15"
   },
   "devDependencies": {
     "@types/mocha": "10.0.10",
