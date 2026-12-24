@@ -1,6 +1,6 @@
 # HSKSwap DepthGuard
 
-> **Note for this repository.** These are the original Japanese development notes from the first fork measurements. The test count in the section "金庫と試験結果" (15) predates `test/agent.ts`; the current suite is 30 Hardhat tests (see [README.md](../README.md)). The linked `test_output.txt` is not included in this repository, and commands are meant to be run from the repository root.
+> **Note for this repository.** These are the original Japanese development notes from the first fork measurements. The test count in the section "金庫と試験結果" (15) predates `test/agent.ts`; the current suite is 30 Hardhat tests (see [README.md](../README.md)). Commands are meant to be run from the repository root.
 
 
 HSK Chain 本線のブロック **30564383** を Hardhat でフォーク（その時点の本線の状態を手元に再現）し、10,000 WHSK の売り信号を試した。許容する価格への影響が 100 bps なら全量、10 bps なら一度に売れる量は 5,200 WHSK だった。後者で分割を許すと、5,200 WHSK と 4,800 WHSK の計画になる。探索の刻みは 100 WHSK。
@@ -64,7 +64,7 @@ fork の読み込みには [HSK 本線 RPC](https://mainnet.hsk.xyz) が必要�
 
 ## 金庫と試験結果
 
-**15件成功、0件失敗、0件スキップ**。型検査、Solidity コンパイル、デモ起動も成功した。全出力は [test_output.txt](test_output.txt) に収録。
+**15件成功、0件失敗、0件スキップ**。型検査、Solidity コンパイル、デモ起動も成功した。
 
 `contracts/DepthGuard.sol` はデプロイ時に owner、agent、router を固定する。owner の `deposit` で受け取った数量と交換による受取量だけを運用残高に加える。各トークンに1回上限と UTC 日次上限を設け、再設定しても当日使用量を引き継ぐ。agent の発注では入力全量の使用、金庫の受取残高差、最低受取量を照合する。router への承認は各取引の入力額に限り、完了時にゼロに戻す。
 
